@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Samuel Falola — Resume. Product Designer & UI/UX Designer with 5+ years experience." />
+  <title>Resume — Samuel Falola</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ================================================
+       TOKENS & RESET
+    ================================================ */
+    :root {
+      --white:      #ffffff;
+      --off:        #f7f7f5;
+      --light:      #eeeeec;
+      --mid:        #c2c2be;
+      --muted:      #686864;
+      --dark:       #0e0e0d;
+      --blue:       #2563eb;
+      --blue-light: #dbeafe;
+      --serif:      'Playfair Display', Georgia, serif;
+      --sans:       'DM Sans', system-ui, sans-serif;
+      --radius:     10px;
+      --ease:       cubic-bezier(.4, 0, .2, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html  { scroll-behavior: smooth; }
+    body  { font-family: var(--sans); background: var(--off); color: var(--dark); line-height: 1.65; }
+    a     { text-decoration: none; color: inherit; }
+    ul    { list-style: none; }
+
+    /* ================================================
+       STICKY NAV
+    ================================================ */
+    nav {
+      position: sticky; top: 0; z-index: 200;
+      height: 62px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+    .nav-logo { font-family: var(--serif); font-size: 1.05rem; font-weight: 700; letter-spacing: -.02em; }
+    .nav-right { display: flex; align-items: center; gap: .9rem; }
+
+    .nav-back {
+      display: inline-flex; align-items: center; gap: .42rem;
+      font-size: .85rem; font-weight: 500; color: var(--muted);
+      transition: color .22s var(--ease);
+    }
+    .nav-back:hover { color: var(--blue); }
+
+    .nav-print {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .45rem 1.2rem; border-radius: 100px;
+      background: var(--blue); color: var(--white);
+      font-family: var(--sans); font-size: .83rem; font-weight: 600;
+      border: none; cursor: pointer;
+      transition: background .22s var(--ease);
+    }
+    .nav-print:hover { background: #1d4ed8; }
+
+    /* ================================================
+       PAGE WRAPPER
+    ================================================ */
+    .page { max-width: 920px; margin: 2.75rem auto; padding: 0 4vw 5rem; }
+
+    /* ================================================
+       RESUME CARD
+    ================================================ */
+    .resume-card {
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: 0 4px 40px rgba(0,0,0,.07);
+      overflow: hidden;
+    }
+
+    /* ── Dark header band ── */
+    .r-header {
+      background: var(--dark); color: var(--white);
+      padding: 2.75rem 3.25rem;
+      display: flex; align-items: center; gap: 1.75rem; flex-wrap: wrap;
+    }
+    .r-avatar {
+      width: 84px; height: 84px; border-radius: 50%;
+      overflow: hidden; flex-shrink: 0;
+      border: 3px solid rgba(255,255,255,.18);
+      background: #333;
+    }
+    .r-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+
+    .r-header-text h1 {
+      font-family: var(--serif);
+      font-size: 1.8rem; font-weight: 700; letter-spacing: -.03em;
+      margin-bottom: .2rem;
+    }
+    .r-role { font-size: .9rem; color: rgba(255,255,255,.58); margin-bottom: .8rem; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .chip {
+      display: inline-flex; align-items: center; gap: .28rem;
+      padding: .24rem .75rem; border-radius: 100px;
+      background: rgba(255,255,255,.1);
+      font-size: .74rem; color: rgba(255,255,255,.75);
+    }
+    .chip a { color: inherit; }
+    .chip a:hover { color: var(--blue-light); }
+
+    /* ── Body: main col + sidebar ── */
+    .r-body {
+      padding: 2.5rem 3.25rem;
+      display: grid; grid-template-columns: 1fr 268px; gap: 3rem;
+      align-items: start;
+    }
+
+    /* ================================================
+       RESUME SECTIONS
+    ================================================ */
+    .rs { margin-bottom: 2.2rem; }
+    .rs:last-child { margin-bottom: 0; }
+
+    /* Section label with rule */
+    .rs-label {
+      font-size: .64rem; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: .85rem;
+      display: flex; align-items: center; gap: .42rem;
+    }
+    .rs-label::after { content: ''; flex: 1; height: 1px; background: var(--light); }
+
+    /* About paragraph */
+    .about-text { font-size: .9rem; color: var(--muted); line-height: 1.78; }
+
+    /* ── Experience entries ── */
+    .exp {
+      margin-bottom: 1.85rem; padding-bottom: 1.85rem;
+      border-bottom: 1px solid var(--light);
+    }
+    .exp:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .exp-top {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; gap: .75rem;
+      flex-wrap: wrap; margin-bottom: .22rem;
+    }
+    .exp-role {
+      font-family: var(--serif);
+      font-size: 1.02rem; font-weight: 600; letter-spacing: -.02em;
+    }
+    .exp-badge {
+      font-size: .73rem; font-weight: 600;
+      color: var(--blue); background: var(--blue-light);
+      padding: .18rem .65rem; border-radius: 100px; white-space: nowrap;
+    }
+    .exp-company { font-size: .82rem; font-weight: 500; color: var(--muted); margin-bottom: .72rem; }
+    .exp-company a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
+    .exp-intro { font-size: .85rem; color: var(--muted); line-height: 1.72; margin-bottom: .8rem; }
+
+    .exp-list li {
+      font-size: .84rem; color: var(--muted); line-height: 1.65;
+      padding: .2rem 0 .2rem 1rem; position: relative;
+    }
+    .exp-list li::before {
+      content: '→'; position: absolute; left: 0;
+      color: var(--blue); font-size: .72rem; top: .28rem;
+    }
+
+    /* Sub-tags (projects list) */
+    .sub-heading {
+      font-size: .7rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--dark); margin: .75rem 0 .38rem;
+    }
+    .sub-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .sub-tag {
+      font-size: .74rem; background: var(--light);
+      padding: .18rem .65rem; border-radius: 100px;
+    }
+
+    /* ================================================
+       SIDEBAR
+    ================================================ */
+    /* Education */
+    .edu-item { margin-bottom: 1.1rem; }
+    .edu-degree { font-size: .88rem; font-weight: 600; }
+    .edu-uni    { font-size: .8rem; color: var(--muted); }
+    .edu-year   { font-size: .74rem; color: var(--blue); }
+
+    /* Skill tags */
+    .skill-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .skill-tag {
+      font-size: .74rem; padding: .23rem .67rem;
+      border: 1px solid var(--mid); border-radius: 100px;
+      cursor: default; transition: border-color .2s, color .2s;
+    }
+    .skill-tag:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Tool tags (filled dark) */
+    .tool-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .tool-tag {
+      font-size: .74rem; padding: .23rem .67rem;
+      background: var(--dark); color: var(--white); border-radius: 100px;
+    }
+
+    /* Certifications */
+    .cert-item {
+      font-size: .83rem; color: var(--muted);
+      padding: .36rem 0; border-bottom: 1px solid var(--light);
+      display: flex; align-items: center; gap: .38rem;
+    }
+    .cert-item:last-child { border-bottom: none; }
+    .cert-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); flex-shrink: 0; }
+
+    /* ================================================
+       PRINT STYLES
+    ================================================ */
+    @media print {
+      nav, .nav-print { display: none; }
+      .page { margin: 0; padding: 0; }
+      .resume-card { box-shadow: none; border-radius: 0; }
+      body { background: white; }
+    }
+
+    /* ================================================
+       RESPONSIVE
+    ================================================ */
+    @media (max-width: 720px) {
+      .r-body { grid-template-columns: 1fr; padding: 2rem 1.5rem; }
+      .r-header { padding: 2rem 1.5rem; }
+      .r-header-text h1 { font-size: 1.45rem; }
+    }
+    @media (max-width: 480px) {
+      .nav-print span { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">Samuel Falola</a>
+    <div class="nav-right">
+      <a href="index.html" class="nav-back">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+          <path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor"
+                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back to Portfolio
+      </a>
+      <button class="nav-print" onclick="window.print()">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+          <rect x="3" y="2" width="10" height="4" rx="1" stroke="currentColor" stroke-width="1.3"/>
+          <path d="M3 6H1v7h14V6h-2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          <rect x="3" y="10" width="10" height="4" rx="1" stroke="currentColor" stroke-width="1.3"/>
+        </svg>
+        <span>Print / Save PDF</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="page">
+    <div class="resume-card">
+
+      <!-- ── HEADER ── -->
+      <div class="r-header">
+        <div class="r-avatar">
+          <img referrerpolicy="no-referrer"
+               src="https://i.ibb.co/pvFh6NSt/Samuel.jpg"
+               alt="Samuel Falola" />
+        </div>
+        <div class="r-header-text">
+          <h1>Samuel Falola</h1>
+          <p class="r-role">Product Designer &amp; UI/UX Designer · 5+ Years Experience</p>
+          <div class="chips">
+            <span class="chip">
+              <svg width="11" height="11" viewBox="0 0 20 20" fill="none">
+                <rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M2 7l8 5 8-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+              <a href="mailto:Samuelfalola000@gmail.com">Samuelfalola000@gmail.com</a>
+            </span>
+            <span class="chip">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+              <a href="https://www.linkedin.com/in/falola-samuel/" target="_blank">LinkedIn</a>
+            </span>
+            <span class="chip">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+              <a href="https://x.com/F_Sammiel" target="_blank">@F_Sammiel</a>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── BODY ── -->
+      <div class="r-body">
+
+        <!-- MAIN COLUMN -->
+        <div class="main-col">
+
+          <!-- About -->
+          <div class="rs">
+            <p class="rs-label">About Me</p>
+            <p class="about-text">Hi, I'm Samuel, a Product Designer and UI/UX Designer with 5+ years of experience designing user-centered digital products across e-commerce, agritech, HR management, edtech, and enterprise software. I specialize in creating intuitive, scalable, and conversion-focused experiences through user research, wireframing, prototyping, interaction design, and design systems.</p>
+          </div>
+
+          <!-- Experience -->
+          <div class="rs">
+            <p class="rs-label">Work Experience</p>
+
+            <!-- Job 1 -->
+            <div class="exp">
+              <div class="exp-top">
+                <p class="exp-role">Product Designer</p>
+                <span class="exp-badge">Sep 2023 – Mar 2026</span>
+              </div>
+              <p class="exp-company">Gemstones Technology Limited</p>
+              <p class="exp-intro">Lead and sole product designer on Hubeatz, an e-commerce platform connecting buyers and sellers of groceries and food items. Collaborated with stakeholders, frontend and backend engineers to design scalable, user-friendly experiences across web and mobile.</p>
+              <ul class="exp-list">
+                <li>Led end-to-end product design from user research and ideation to wireframing, prototyping, UI design, and developer handoff.</li>
+                <li>Designed responsive web and mobile interfaces that improved user experience, accessibility, and customer engagement.</li>
+                <li>Conducted competitor analysis and user-centered research to identify pain points and optimize user flows for buyers and sellers.</li>
+                <li>Created high-fidelity UI designs, interactive prototypes, and scalable design systems using Figma.</li>
+                <li>Designed and optimized the buyer marketplace experience to simplify product discovery, cart management, checkout, and order tracking.</li>
+                <li>Designed a seller dashboard enabling sellers to manage products, inventory, pricing, and customer orders efficiently.</li>
+                <li>Developed a comprehensive admin dashboard for managing users, sellers, products, transactions, and platform activities.</li>
+                <li>Collaborated with developers during implementation to ensure design consistency, usability, and responsive behavior across devices.</li>
+                <li>Improved product usability by applying UX principles, interaction design patterns, and accessibility best practices.</li>
+                <li>Presented design concepts, user flows, and solutions to stakeholders and incorporated feedback into iterative improvements.</li>
+              </ul>
+            </div>
+
+            <!-- Job 2 -->
+            <div class="exp">
+              <div class="exp-top">
+                <p class="exp-role">Product Designer</p>
+                <span class="exp-badge">Mar 2020 – Mar 2025</span>
+              </div>
+              <p class="exp-company">Omo Oye Group</p>
+              <p class="exp-intro">Created digital solutions focused on solving business and user problems through intuitive and functional product experiences.</p>
+              <ul class="exp-list">
+                <li>Collaborated with product managers and stakeholders to define product goals, user requirements, and business objectives.</li>
+                <li>Conducted user research, user journey mapping, and usability analysis to improve product experiences and customer satisfaction.</li>
+                <li>Designed low-fidelity wireframes, high-fidelity mockups, and interactive prototypes for web and mobile applications.</li>
+                <li>Built and maintained reusable design systems, UI components, and style guides to ensure consistency across products.</li>
+                <li>Worked closely with developers throughout the product development lifecycle to ensure accurate implementation of designs.</li>
+                <li>Participated in brainstorming sessions, product strategy discussions, and design reviews to improve overall product quality.</li>
+                <li>Improved product usability and workflow efficiency through interaction design and information architecture optimization.</li>
+              </ul>
+            </div>
+
+            <!-- Job 3 -->
+            <div class="exp">
+              <div class="exp-top">
+                <p class="exp-role">Contract UI/UX Designer</p>
+                <span class="exp-badge">Feb 2024 – Oct 2024</span>
+              </div>
+              <p class="exp-company">Brookes Professional Services</p>
+              <p class="exp-intro">Designed enterprise software interfaces and educational management platforms for schools, universities, and HR systems.</p>
+              <ul class="exp-list">
+                <li>Designed user-friendly interfaces for accounting software, HR management systems, employee portals, and educational platforms.</li>
+                <li>Created wireframes, user flows, prototypes, and high-fidelity UI designs tailored to different user groups and workflows.</li>
+                <li>Applied user-centered design methodologies to improve usability, navigation, and accessibility across all platforms.</li>
+                <li>Designed dashboards and data-driven interfaces that improved workflow management and user productivity.</li>
+                <li>Established design guidelines, reusable UI components, and consistent visual systems across multiple products.</li>
+                <li>Worked closely with developers during implementation to ensure pixel-perfect execution and responsive design consistency.</li>
+              </ul>
+              <p class="sub-heading">Projects Delivered</p>
+              <ul class="sub-tags">
+                <li class="sub-tag">Accounting Software</li>
+                <li class="sub-tag">Secondary School Parents Portal</li>
+                <li class="sub-tag">University Student Portal</li>
+                <li class="sub-tag">University Lecturers Portal</li>
+                <li class="sub-tag">University Admin Dashboard</li>
+                <li class="sub-tag">HR Employee Portal</li>
+                <li class="sub-tag">HR Management System</li>
+              </ul>
+            </div>
+
+            <!-- Job 4 -->
+            <div class="exp">
+              <div class="exp-top">
+                <p class="exp-role">Contract UI/UX Designer</p>
+                <span class="exp-badge">Jul 2021 – Jan 2022</span>
+              </div>
+              <p class="exp-company">
+                <a href="https://lekkigardens.com/" target="_blank" rel="noopener">Lekki Gardens</a>
+              </p>
+              <p class="exp-intro">Improved internal communication and workflow management through digital product design.</p>
+              <ul class="exp-list">
+                <li>Designed a company-wide product management platform that streamlined collaboration between departments.</li>
+                <li>Conducted workflow analysis and user requirement gathering to improve operational efficiency and task management.</li>
+                <li>Created wireframes, UI layouts, and interactive prototypes focused on usability and intuitive navigation.</li>
+                <li>Designed responsive user interfaces that improved employee engagement and internal communication processes.</li>
+                <li>Applied UX best practices and information architecture principles to simplify complex internal workflows.</li>
+              </ul>
+            </div>
+
+          </div><!-- /experience -->
+
+        </div><!-- /main-col -->
+
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+
+          <!-- Education -->
+          <div class="rs">
+            <p class="rs-label">Education</p>
+            <div class="edu-item">
+              <p class="edu-degree">M.Tech — Architecture</p>
+              <p class="edu-uni">Federal University of Technology</p>
+              <p class="edu-year">2016 – 2018</p>
+            </div>
+            <div class="edu-item">
+              <p class="edu-degree">B.Tech — Architecture</p>
+              <p class="edu-uni">Federal University of Technology</p>
+              <p class="edu-year">2011 – 2015</p>
+            </div>
+          </div>
+
+          <!-- Design Skills -->
+          <div class="rs">
+            <p class="rs-label">Design Skills</p>
+            <div class="skill-tags">
+              <span class="skill-tag">UI/UX Design</span>
+              <span class="skill-tag">Product Design</span>
+              <span class="skill-tag">User Research</span>
+              <span class="skill-tag">Wireframing</span>
+              <span class="skill-tag">Prototyping</span>
+              <span class="skill-tag">Design Systems</span>
+              <span class="skill-tag">Interaction Design</span>
+              <span class="skill-tag">Info Architecture</span>
+              <span class="skill-tag">Visual Design</span>
+              <span class="skill-tag">Responsive Design</span>
+              <span class="skill-tag">Usability Testing</span>
+              <span class="skill-tag">Product Strategy</span>
+              <span class="skill-tag">Dashboard Design</span>
+              <span class="skill-tag">Mobile App Design</span>
+              <span class="skill-tag">Accessibility Design</span>
+              <span class="skill-tag">Design Thinking</span>
+            </div>
+          </div>
+
+          <!-- Tools -->
+          <div class="rs">
+            <p class="rs-label">Tools &amp; Software</p>
+            <div class="tool-tags">
+              <span class="tool-tag">Figma</span>
+              <span class="tool-tag">Framer</span>
+              <span class="tool-tag">Photoshop</span>
+              <span class="tool-tag">Illustrator</span>
+              <span class="tool-tag">After Effects</span>
+              <span class="tool-tag">CorelDRAW</span>
+            </div>
+          </div>
+
+          <!-- Certifications -->
+          <div class="rs">
+            <p class="rs-label">Certifications</p>
+            <div class="cert-item">
+              <span class="cert-dot"></span>
+              Product Design Internship — I4G x Zuri
+            </div>
+            <div class="cert-item">
+              <span class="cert-dot"></span>
+              Introduction to UI Designer — Udemy
+            </div>
+            <div class="cert-item">
+              <span class="cert-dot"></span>
+              Introduction to UX Design — Coursera
+            </div>
+          </div>
+
+        </div><!-- /sidebar -->
+
+      </div><!-- /r-body -->
+    </div><!-- /resume-card -->
+  </div><!-- /page -->
+
+</body>
+</html>

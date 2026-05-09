@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- no-referrer strips the Referer header so ImgBB hotlink protection doesn't block images -->
+  <meta name="referrer" content="no-referrer" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Samuel Falola — Product Designer & Product Manager with 5+ years crafting intuitive digital products." />
+  <title>Samuel Falola — Product Designer</title>
+
+  <!-- Google Fonts: Playfair Display (serif headings) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ================================================
+       DESIGN TOKENS
+    ================================================ */
+    :root {
+      --white:       #ffffff;
+      --off:         #f7f7f5;
+      --light:       #eeeeec;
+      --mid:         #c2c2be;
+      --muted:       #686864;
+      --dark:        #0e0e0d;
+      --blue:        #2563eb;
+      --blue-light:  #dbeafe;
+      --blue-dark:   #1d4ed8;
+      --serif:       'Playfair Display', Georgia, serif;
+      --sans:        'DM Sans', system-ui, sans-serif;
+      --radius:      10px;
+      --ease:        cubic-bezier(.4, 0, .2, 1);
+    }
+
+    /* ================================================
+       RESET & BASE
+    ================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html  { scroll-behavior: smooth; font-size: 16px; }
+    body  { font-family: var(--sans); background: var(--white); color: var(--dark); line-height: 1.6; overflow-x: hidden; }
+    img   { display: block; max-width: 100%; }
+    a     { text-decoration: none; color: inherit; }
+    ul    { list-style: none; }
+
+    /* ================================================
+       NAVIGATION
+    ================================================ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.08rem; font-weight: 700; letter-spacing: -.02em;
+    }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 2.25rem;
+    }
+
+    .nav-links a {
+      font-size: .875rem; font-weight: 500; color: var(--muted);
+      transition: color .22s var(--ease);
+    }
+    .nav-links a:hover { color: var(--dark); }
+
+    /* Resume pill button in nav */
+    .nav-resume {
+      padding: .46rem 1.3rem; border-radius: 100px;
+      background: var(--dark); color: var(--white) !important;
+      font-weight: 600 !important; font-size: .84rem !important;
+      transition: background .22s var(--ease) !important;
+    }
+    .nav-resume:hover { background: var(--blue) !important; }
+
+    /* Hamburger – hidden on desktop */
+    .ham {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .ham span {
+      display: block; width: 22px; height: 2px;
+      background: var(--dark); border-radius: 2px;
+      transition: .22s var(--ease);
+    }
+
+    /* ================================================
+       HERO — 25% photo  |  75% text
+    ================================================ */
+    #hero {
+      min-height: 100vh;
+      padding-top: 64px; /* offset for fixed nav */
+      display: grid;
+      grid-template-columns: 1fr 3fr; /* 25% : 75% */
+    }
+
+    /* LEFT — portrait */
+    .hero-photo {
+      position: relative;
+      overflow: hidden;
+      background: var(--light);
+    }
+    .hero-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center top;
+    }
+    /* soft right-edge fade blending into text column */
+    .hero-photo::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to right, transparent 55%, rgba(255,255,255,.4));
+      pointer-events: none;
+    }
+
+    /* RIGHT — text */
+    .hero-text {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 5rem 6vw 4rem 4vw;
+      background: var(--white);
+    }
+
+    .hero-eyebrow {
+      font-size: .7rem; font-weight: 700;
+      letter-spacing: .18em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 1.3rem;
+      opacity: 0; animation: fadeUp .65s .1s forwards;
+    }
+
+    .hero-h1 {
+      font-family: var(--serif);
+      font-size: clamp(1.75rem, 2.8vw, 2.9rem);
+      font-weight: 700; line-height: 1.18; letter-spacing: -.03em;
+      color: var(--dark); margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp .65s .25s forwards;
+    }
+    .hero-h1 em { font-style: italic; color: var(--blue); }
+
+    .hero-sub {
+      font-size: 1rem; font-weight: 300; color: var(--muted);
+      line-height: 1.78; max-width: 480px; margin-bottom: 2.25rem;
+      opacity: 0; animation: fadeUp .65s .4s forwards;
+    }
+
+    .hero-btns {
+      display: flex; gap: .85rem; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp .65s .55s forwards;
+    }
+
+    /* Filled / ghost CTA buttons */
+    .btn-fill {
+      display: inline-flex; align-items: center; gap: .42rem;
+      padding: .68rem 1.5rem; border-radius: 100px;
+      background: var(--dark); color: var(--white);
+      font-size: .875rem; font-weight: 600;
+      transition: background .22s var(--ease), transform .22s var(--ease);
+    }
+    .btn-fill:hover { background: var(--blue); transform: translateY(-2px); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: .42rem;
+      padding: .68rem 1.5rem; border-radius: 100px;
+      border: 1.5px solid var(--mid);
+      font-size: .875rem; font-weight: 500; color: var(--dark);
+      transition: border-color .22s var(--ease), color .22s var(--ease), transform .22s var(--ease);
+    }
+    .btn-ghost:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
+
+    /* Scroll hint at bottom of hero text */
+    .scroll-hint {
+      margin-top: 3.25rem;
+      display: flex; align-items: center; gap: .5rem;
+      font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--mid);
+      opacity: 0; animation: fadeUp .65s .72s forwards;
+    }
+    .scroll-hint-line { width: 28px; height: 1px; background: var(--mid); }
+
+    /* ================================================
+       SHARED SECTION HELPERS
+    ================================================ */
+    section { padding: 6rem 5vw; }
+
+    .sec-label {
+      font-size: .68rem; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: .55rem;
+    }
+    .sec-title {
+      font-family: var(--serif);
+      font-size: clamp(1.65rem, 2.6vw, 2.4rem);
+      font-weight: 700; letter-spacing: -.03em; line-height: 1.2;
+      margin-bottom: .8rem;
+    }
+    .sec-desc {
+      font-size: .93rem; color: var(--muted);
+      line-height: 1.78; max-width: 510px; margin-bottom: 2.75rem;
+    }
+    .divider { width: 100%; height: 1px; background: var(--light); }
+
+    /* ================================================
+       SLIDER — infinite auto-scroll carousel
+    ================================================ */
+    #slider {
+      padding: 4rem 0;
+      background: var(--off);
+      overflow: hidden;
+    }
+
+    .slider-label {
+      text-align: center;
+      font-size: .68rem; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 1.75rem;
+    }
+
+    .slider-outer {
+      position: relative; overflow: hidden;
+    }
+    /* Edge fade-out masks */
+    .slider-outer::before,
+    .slider-outer::after {
+      content: ''; position: absolute; top: 0; bottom: 0;
+      width: 100px; z-index: 2; pointer-events: none;
+    }
+    .slider-outer::before { left: 0;  background: linear-gradient(to right, var(--off), transparent); }
+    .slider-outer::after  { right: 0; background: linear-gradient(to left,  var(--off), transparent); }
+
+    .slider-track {
+      display: flex; gap: 1.25rem;
+      width: max-content;
+      animation: marquee 32s linear infinite;
+    }
+    /* Pause on hover */
+    .slider-track:hover { animation-play-state: paused; }
+
+    .slide {
+      width: 360px; height: 228px;
+      border-radius: var(--radius); overflow: hidden; flex-shrink: 0;
+      background: var(--light);
+      box-shadow: 0 2px 14px rgba(0,0,0,.06);
+      transition: transform .28s var(--ease), box-shadow .28s var(--ease);
+    }
+    .slide:hover { transform: scale(1.022); box-shadow: 0 8px 28px rgba(0,0,0,.11); }
+    .slide img { width: 100%; height: 100%; object-fit: cover; }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); } /* 50% because we duplicate the 6 slides */
+    }
+
+    /* ================================================
+       PROJECTS — 2-col × 4-row grid
+    ================================================ */
+    #projects { background: var(--white); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.75rem;
+    }
+
+    /* Individual project card */
+    .card {
+      border: 1px solid var(--light); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column;
+      background: var(--white);
+      transition: box-shadow .28s var(--ease), transform .28s var(--ease);
+    }
+    .card:hover { box-shadow: 0 14px 42px rgba(0,0,0,.08); transform: translateY(-4px); }
+
+    /* Thumbnail */
+    .card-thumb {
+      width: 100%; aspect-ratio: 16 / 9;
+      overflow: hidden; background: var(--light);
+    }
+    .card-thumb img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .55s var(--ease);
+    }
+    .card:hover .card-thumb img { transform: scale(1.04); }
+
+    /* Card text area */
+    .card-body {
+      padding: 1.35rem 1.45rem 1.5rem;
+      flex: 1; display: flex; flex-direction: column;
+    }
+    .card-tag {
+      font-size: .66rem; font-weight: 700;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: .38rem;
+    }
+    .card-title {
+      font-family: var(--serif);
+      font-size: 1.12rem; font-weight: 600; letter-spacing: -.02em;
+      margin-bottom: .45rem; color: var(--dark);
+    }
+    .card-desc {
+      font-size: .86rem; color: var(--muted);
+      line-height: 1.65; flex: 1; margin-bottom: 1.1rem;
+    }
+    .card-link {
+      display: inline-flex; align-items: center; gap: .38rem;
+      font-size: .84rem; font-weight: 600; color: var(--blue);
+      transition: gap .22s var(--ease);
+    }
+    .card-link:hover { gap: .62rem; }
+    .card-link svg { transition: transform .22s var(--ease); }
+    .card-link:hover svg { transform: translateX(3px); }
+
+    /* ================================================
+       LET'S TALK
+    ================================================ */
+    #contact {
+      background: var(--dark); color: var(--white);
+      text-align: center; padding: 7rem 5vw;
+    }
+    #contact .sec-label { color: var(--blue-light); }
+    #contact .sec-title {
+      color: var(--white);
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      margin-bottom: .9rem;
+    }
+    #contact .sec-desc { color: rgba(255,255,255,.55); margin: 0 auto 2.25rem; }
+
+    .email-link {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: 1.05rem; font-weight: 600; color: var(--white);
+      border-bottom: 1.5px solid rgba(255,255,255,.22); padding-bottom: 3px;
+      transition: color .22s var(--ease), border-color .22s var(--ease);
+    }
+    .email-link:hover { color: var(--blue-light); border-color: var(--blue-light); }
+
+    /* ================================================
+       SOCIAL
+    ================================================ */
+    #social {
+      background: var(--off);
+      text-align: center; padding: 4rem 5vw;
+    }
+    .social-label {
+      font-size: .68rem; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 1.65rem;
+    }
+    .social-row { display: flex; justify-content: center; gap: .85rem; flex-wrap: wrap; }
+
+    .soc-btn {
+      display: inline-flex; align-items: center; gap: .44rem;
+      padding: .58rem 1.35rem; border-radius: 100px;
+      border: 1.5px solid var(--mid); background: var(--white);
+      font-size: .875rem; font-weight: 500; color: var(--dark);
+      transition: border-color .22s var(--ease), color .22s var(--ease),
+                  transform .22s var(--ease), box-shadow .22s var(--ease);
+    }
+    .soc-btn:hover {
+      border-color: var(--blue); color: var(--blue);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(37,99,235,.12);
+    }
+    .soc-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* ================================================
+       FOOTER
+    ================================================ */
+    footer {
+      background: var(--white);
+      border-top: 1px solid var(--light);
+      padding: 1.35rem 5vw;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: .5rem;
+      font-size: .77rem; color: var(--muted);
+    }
+    footer a { color: var(--blue); }
+
+    /* ================================================
+       SCROLL-REVEAL UTILITY
+    ================================================ */
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity .62s var(--ease), transform .62s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ================================================
+       KEYFRAME ANIMATIONS
+    ================================================ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================================================
+       RESPONSIVE — TABLET (≤ 860px)
+    ================================================ */
+    @media (max-width: 860px) {
+      #hero { grid-template-columns: 1fr; min-height: unset; }
+      .hero-photo { height: 52vw; min-height: 260px; max-height: 400px; }
+      .hero-text  { padding: 3rem 6vw; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .slide { width: 280px; height: 178px; }
+    }
+
+    /* RESPONSIVE — MOBILE (≤ 600px) */
+    @media (max-width: 600px) {
+      /* Hide nav links, show hamburger */
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: absolute; top: 64px; left: 0; right: 0;
+        background: rgba(255,255,255,.97);
+        padding: 1.2rem 5vw; gap: .9rem;
+        border-bottom: 1px solid var(--light);
+        backdrop-filter: blur(14px);
+      }
+      .ham { display: flex; }
+      .hero-photo { height: 64vw; max-height: 340px; }
+      .hero-h1 { font-size: clamp(1.5rem, 5.5vw, 2rem); }
+      section { padding: 4rem 5vw; }
+      .slide { width: 224px; height: 142px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav>
+    <span class="nav-logo">Samuel Falola</span>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#projects">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="resume.html" class="nav-resume">Resume</a></li>
+    </ul>
+
+    <!-- Mobile hamburger button -->
+    <button class="ham" id="ham" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+
+  <!-- ============================================================
+       HERO SECTION
+       Left 25%: portrait photo
+       Right 75%: intro text
+  ============================================================ -->
+  <section id="hero">
+
+    <!-- LEFT — portrait (25% of screen width) -->
+    <div class="hero-photo">
+      <img
+        referrerpolicy="no-referrer"
+        src="https://i.ibb.co/pvFh6NSt/Samuel.jpg"
+        alt="Samuel Falola — Product Designer"
+        loading="eager"
+      />
+    </div>
+
+    <!-- RIGHT — intro text (75% of screen width) -->
+    <div class="hero-text">
+      <p class="hero-eyebrow">Product Designer &amp; Product Manager</p>
+
+      <h1 class="hero-h1">
+        Hi, I'm Samuel, a Product&nbsp;Designer with <em>5+&nbsp;years</em>
+        of experience crafting intuitive, high-impact digital products across
+        edtech, e-commerce, HR, fintech, crypto, agritech, and
+        other&nbsp;Industries.
+      </h1>
+
+      <p class="hero-sub">
+        I design user-centered solutions that align business goals with
+        seamless, engaging experiences.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#projects" class="btn-fill">
+          View my work
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor"
+                  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="#contact" class="btn-ghost">Let's talk</a>
+      </div>
+
+      <div class="scroll-hint">
+        <span class="scroll-hint-line"></span>
+        Scroll to explore
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ============================================================
+       SLIDER SECTION
+       6 images duplicated for seamless infinite loop
+  ============================================================ -->
+  <section id="slider">
+    <p class="slider-label">Selected Work &amp; Process</p>
+
+    <div class="slider-outer">
+      <div class="slider-track">
+
+        <!-- Original 6 slides -->
+        <div class="slide">
+          <img referrerpolicy="no-referrer" src="https://i.ibb.co/60dBCYVP/Slide-1.jpg" alt="Work preview 1" loading="lazy" />
+        </div>
+        <div class="slide">
+          <img referrerpolicy="no-referrer" src="https://i.ibb.co/kVdcYHyc/slide-2.jpg" alt="Work preview 2" loading="lazy" />
+        </div>
+        <div class="slide">
+          <img referrerpolicy="no-referrer" src="https://i.ibb.co/tTtqSB0X/slide-3.jpg" alt="Work preview 3" loading="lazy" />
+        </div>
+        <div class="slide">
+          <img referrerpolicy="no-referrer" src="https://i.ibb.co/81KvwhZ/slide-4.jpg" alt="Work preview 4" loading="lazy" />
+        </div>
+        <div class="slide">
+          <img referrerpolicy="no-referrer" src="https://i.ibb.co/21ssjhLz/slide-5.jpg" alt="Work preview 5" loading="lazy" />
+        </div>
+        <div class="slide">
+          <img referrerpolicy="no-referrer" src="https://i.ibb.co/Fkc7m0Bv/slide-6.jpg" alt="Work preview 6" loading="lazy" />
+        </div>
+
+        <!-- Duplicate set — creates the seamless loop effect -->
+        <div class="slide">
+          <img referrerpolicy="no-referrer" src="https://i.ibb.co/60dBCYVP/Slide-1.jpg" alt="Work preview 1" loading="lazy" />
+        </div>
+        <div class="slide">
+          <img referrerpolicy="no-referrer" src="https://i.ibb.co/kVdcYHyc/slide-2.jpg" alt="Work preview 2" loading="lazy" />
+        </div>
+        <div class="slide">
+          <img referrerpolicy="no-referrer" src="https://i.ibb.co/tTtqSB0X/slide-3.jpg" alt="Work preview 3" loading="lazy" />
+        </div>
+        <div class="slide">
+          <img referrerpolicy="no-referrer" src="https://i.ibb.co/81KvwhZ/slide-4.jpg" alt="Work preview 4" loading="lazy" />
+        </div>
+        <div class="slide">
+          <img referrerpolicy="no-referrer" src="https://i.ibb.co/21ssjhLz/slide-5.jpg" alt="Work preview 5" loading="lazy" />
+        </div>
+        <div class="slide">
+          <img referrerpolicy="no-referrer" src="https://i.ibb.co/Fkc7m0Bv/slide-6.jpg" alt="Work preview 6" loading="lazy" />
+        </div>
+
+      </div><!-- /slider-track -->
+    </div><!-- /slider-outer -->
+  </section>
+
+
+  <!-- ============================================================
+       PROJECTS / CASE STUDIES
+       2 columns × 4 rows = 8 cards
+  ============================================================ -->
+  <section id="projects">
+    <p class="sec-label reveal">Case Studies</p>
+    <h2 class="sec-title reveal">Selected Projects</h2>
+    <p class="sec-desc reveal">
+      A curated selection of products I've designed — from research and
+      wireframes to polished, high-fidelity interfaces.
+    </p>
+
+    <div class="projects-grid">
+
+      <!-- ── Row 1 ── -->
+
+      <!-- Project 1: Hubeatz Mobile App -->
+      <article class="card reveal">
+        <div class="card-thumb">
+          <img referrerpolicy="no-referrer"
+               src="https://i.ibb.co/XrRRCY51/Project-5-Hubeatz-app.jpg"
+               alt="Hubeatz Mobile App" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <p class="card-tag">Mobile App · E-Commerce</p>
+          <h3 class="card-title">Hubeatz Mobile App</h3>
+          <p class="card-desc">Hubeatz mobile app helps users easily order fresh groceries and food items from trusted local sellers with fast and convenient delivery.</p>
+          <a href="https://www.behance.net/gallery/248740663/Food-delivery-mobile-app"
+             target="_blank" rel="noopener" class="card-link">
+            View Project
+            <svg viewBox="0 0 16 16" fill="none" width="14" height="14">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Project 2: E-Commerce Seller Dashboard -->
+      <article class="card reveal">
+        <div class="card-thumb">
+          <img referrerpolicy="no-referrer"
+               src="https://i.ibb.co/pjj7CGzz/Project-1-Hubeatz-seller-dashboard.jpg"
+               alt="E-Commerce Seller Dashboard" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <p class="card-tag">Dashboard · E-Commerce</p>
+          <h3 class="card-title">E-Commerce Seller Dashboard</h3>
+          <p class="card-desc">Powerful, easy-to-use platform that enables vendors to manage products, track orders, monitor sales, and grow their business efficiently.</p>
+          <a href="https://www.behance.net/gallery/247504377/E-commerce-seller-dashboard"
+             target="_blank" rel="noopener" class="card-link">
+            View Project
+            <svg viewBox="0 0 16 16" fill="none" width="14" height="14">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- ── Row 2 ── -->
+
+      <!-- Project 3: Farmers Dashboard -->
+      <article class="card reveal">
+        <div class="card-thumb">
+          <img referrerpolicy="no-referrer"
+               src="https://i.ibb.co/NgLqnf2Z/Project-2-Hubeatz-farmers-dashboard.jpg"
+               alt="Farmers Dashboard" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <p class="card-tag">Dashboard · Agritech</p>
+          <h3 class="card-title">Farmers Dashboard</h3>
+          <p class="card-desc">A centralized platform that lets farmers request transport, track produce, monitor sales and orders, and receive payments all in one place.</p>
+          <a href="https://www.behance.net/gallery/247512785/Farm-Produce-Sales-and-Management-Dashboard"
+             target="_blank" rel="noopener" class="card-link">
+            View Project
+            <svg viewBox="0 0 16 16" fill="none" width="14" height="14">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Project 4: HR Admin Portal -->
+      <article class="card reveal">
+        <div class="card-thumb">
+          <img referrerpolicy="no-referrer"
+               src="https://i.ibb.co/8DwpxYff/Project-3-HR-admin-portal.jpg"
+               alt="HR Admin Portal" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <p class="card-tag">Dashboard · HR Software</p>
+          <h3 class="card-title">HR Admin Portal</h3>
+          <p class="card-desc">A powerful tool for HR to manage employees, departments, applications, leave, attendance, payroll, and appraisals in one place.</p>
+          <a href="https://www.behance.net/gallery/247518753/HR-Admin-Portal"
+             target="_blank" rel="noopener" class="card-link">
+            View Project
+            <svg viewBox="0 0 16 16" fill="none" width="14" height="14">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- ── Row 3 ── -->
+
+      <!-- Project 5: HR Employee Portal -->
+      <article class="card reveal">
+        <div class="card-thumb">
+          <img referrerpolicy="no-referrer"
+               src="https://i.ibb.co/Hfdyrp2p/Project-4-HR-employee-portal.jpg"
+               alt="HR Employee Portal" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <p class="card-tag">Portal · HR Software</p>
+          <h3 class="card-title">HR Employee Portal</h3>
+          <p class="card-desc">A centralized platform for employees to clock in/out, manage tasks, documents, request leave, and complete appraisals in one place.</p>
+          <a href="https://www.behance.net/gallery/247550041/HR-Employee-Portal"
+             target="_blank" rel="noopener" class="card-link">
+            View Project
+            <svg viewBox="0 0 16 16" fill="none" width="14" height="14">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Project 6: Logistics Website -->
+      <article class="card reveal">
+        <div class="card-thumb">
+          <img referrerpolicy="no-referrer"
+               src="https://i.ibb.co/0pkZfJV7/Project-6-Mattitan-website.jpg"
+               alt="Logistics Website" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <p class="card-tag">Website · Logistics</p>
+          <h3 class="card-title">Logistics Website</h3>
+          <p class="card-desc">Mat Titan provides clearing and forwarding, logistics, freight handling, haulage, and warehousing services for businesses and individuals.</p>
+          <a href="https://www.behance.net/gallery/248939387/Logistics-Company-Website"
+             target="_blank" rel="noopener" class="card-link">
+            View Project
+            <svg viewBox="0 0 16 16" fill="none" width="14" height="14">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- ── Row 4 ── -->
+
+      <!-- Project 7: Software Company Website -->
+      <article class="card reveal">
+        <div class="card-thumb">
+          <img referrerpolicy="no-referrer"
+               src="https://i.ibb.co/4ZQjR58s/Project-7-Gemstones-website.jpg"
+               alt="Software Company Website" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <p class="card-tag">Website · Tech Company</p>
+          <h3 class="card-title">Software Company Website</h3>
+          <p class="card-desc">Gemstones Technology Solutions builds innovative software products and provides hands-on tech training to empower businesses and individuals.</p>
+          <a href="https://www.behance.net/gallery/249015609/Software-DevelopmentTraining-Company-Website"
+             target="_blank" rel="noopener" class="card-link">
+            View Project
+            <svg viewBox="0 0 16 16" fill="none" width="14" height="14">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Project 8: Homemarket Mobile App -->
+      <article class="card reveal">
+        <div class="card-thumb">
+          <img referrerpolicy="no-referrer"
+               src="https://i.ibb.co/ksRhPGFx/Project-8-Home-Market-app.jpg"
+               alt="Homemarket Mobile App" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <p class="card-tag">Mobile App · E-Commerce</p>
+          <h3 class="card-title">Homemarket Mobile App</h3>
+          <p class="card-desc">Homemarket app makes grocery shopping easy by allowing users to order fresh food items and have them delivered straight to their doorstep.</p>
+          <a href="https://www.behance.net/gallery/150987693/Food-delivery-mobile-app"
+             target="_blank" rel="noopener" class="card-link">
+            View Project
+            <svg viewBox="0 0 16 16" fill="none" width="14" height="14">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+    </div><!-- /projects-grid -->
+  </section>
+
+
+  <div class="divider"></div>
+
+
+  <!-- ============================================================
+       LET'S TALK
+  ============================================================ -->
+  <section id="contact">
+    <p class="sec-label">Get In Touch</p>
+    <h2 class="sec-title">Let's Talk</h2>
+    <p class="sec-desc">
+      For design jobs, contracts or collaborations, send me an email.
+    </p>
+    <a href="mailto:Samuelfalola000@gmail.com" class="email-link">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+        <rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M2 7l8 5.5L18 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      Samuelfalola000@gmail.com
+    </a>
+  </section>
+
+
+  <!-- ============================================================
+       SOCIAL MEDIA
+  ============================================================ -->
+  <section id="social">
+    <p class="social-label">Connect With Me</p>
+    <div class="social-row">
+
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/falola-samuel/" target="_blank" rel="noopener" class="soc-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+          <circle cx="4" cy="4" r="2"/>
+        </svg>
+        LinkedIn
+      </a>
+
+      <!-- X / Twitter -->
+      <a href="https://x.com/F_Sammiel" target="_blank" rel="noopener" class="soc-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        X (Twitter)
+      </a>
+
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/samuelsammie/" target="_blank" rel="noopener" class="soc-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+        Instagram
+      </a>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <span>© 2025 Samuel Falola. All rights reserved.</span>
+    <span>Product Designer · <a href="resume.html">View Resume →</a></span>
+  </footer>
+
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    /* ── Mobile nav toggle ── */
+    const ham   = document.getElementById('ham');
+    const links = document.getElementById('navLinks');
+    ham.addEventListener('click', () => links.classList.toggle('open'));
+    links.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => links.classList.remove('open'))
+    );
+
+    /* ── Scroll-reveal with stagger for grid cards ── */
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const siblings = [...(entry.target.parentElement?.children || [])];
+        const idx = siblings.indexOf(entry.target);
+        const delay = entry.target.classList.contains('card') ? idx * 75 : 0;
+        setTimeout(() => entry.target.classList.add('visible'), delay);
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    /* ── Active nav link highlight on scroll ── */
+    window.addEventListener('scroll', () => {
+      let cur = '';
+      document.querySelectorAll('section[id]').forEach(s => {
+        if (window.scrollY >= s.offsetTop - 90) cur = s.id;
+      });
+      document.querySelectorAll('.nav-links a').forEach(a => {
+        a.style.color = a.getAttribute('href') === `#${cur}` ? 'var(--dark)' : '';
+      });
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
